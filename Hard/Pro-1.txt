@@ -1,0 +1,35 @@
+class Solution {
+public:
+    string addBinary(string a, string b) {
+
+   string result = "";
+    int i = a.size() - 1;
+    int j = b.size() - 1;
+    int carry = 0;
+
+    // Loop until both strings are exhausted and there's no remaining carry
+    while (i >= 0 || j >= 0 || carry) {
+        int sum = carry; // Start with the carry from the previous step
+        
+        if (i >= 0) {
+            sum += a[i] - '0'; // Convert char '0' or '1' to int 0 or 1
+            i--;
+        }
+        if (j >= 0) {
+            sum += b[j] - '0';
+            j--;
+        }
+
+        // The current bit is sum % 2 (e.g., if sum is 2, bit is 0)
+        result += (sum % 2) + '0';
+        
+        // The new carry is sum / 2 (e.g., if sum is 2 or 3, carry is 1)
+        carry = sum / 2;
+    }
+
+    // Since we added digits to the end, the result is backwards
+    reverse(result.begin(), result.end());
+    return result;
+
+    }
+};
