@@ -1,0 +1,49 @@
+//PS - 82
+/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode() {}
+ *     ListNode(int val) { this.val = val; }
+ *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+ * }
+ */
+class Solution {
+    ListNode insert(ListNode node, int val){
+        ListNode newNode = new ListNode(val, null);
+        if(node == null) return newNode;
+        ListNode temp = node;
+        while(temp.next != null){
+            temp = temp.next;
+        }
+        temp.next = newNode;
+        return node;
+    }
+    public ListNode deleteDuplicates(ListNode head) {
+        
+        List<Integer> m = new ArrayList<>();
+        Map<Integer,Integer> map = new HashMap<>();
+        while(head != null){
+            if(map.containsKey(head.val)){
+                int a = map.get(head.val);
+                map.replace(head.val,++a);
+            }else{
+             map.put(head.val,1);
+            }
+            head = head.next;
+        }
+        ListNode res = null;
+        for(Map.Entry<Integer,Integer> entry : map.entrySet()){
+            if(entry.getValue() == 1){
+                m.add(entry.getKey());
+            }
+        }
+        Collections.sort(m);
+        for(int i = 0;i<m.size();i++){
+            res = insert(res,m.get(i));
+        }
+
+        return res;
+    }
+}
