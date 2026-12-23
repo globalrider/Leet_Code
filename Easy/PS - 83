@@ -1,0 +1,29 @@
+# PS - 83
+
+class Solution {
+    ListNode insert(ListNode node, int val){
+        ListNode newNode = new ListNode(val, null);
+        if(node == null) return newNode;
+        ListNode temp = node;
+        while(temp.next != null){
+            temp = temp.next;
+        }
+        temp.next = newNode;
+        return node;
+    }
+    public ListNode deleteDuplicates(ListNode head) {
+        List<Integer> num = new ArrayList<>();
+        ListNode temp = head;
+        ListNode res = null;
+        while(temp != null){
+            if(!num.contains(temp.val)){
+                num.add(temp.val);
+            }
+            temp = temp.next;
+        }
+        for(int i = 0;i<num.size();i++){
+            res = insert(res,num.get(i));
+        }
+        return res;
+    }
+}
